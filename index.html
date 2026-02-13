@@ -1,0 +1,1265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Instant Pre-Qualification — Fast, Buyer-Friendly | Next Steps in Minutes</title>
+  <meta name="description" content="A quick self-reported snapshot → clear next steps → routed to a loan specialist for review & verification. No SSN. No hard pull."/>
+  <meta name="theme-color" content="#0b1220"/>
+
+  <style>
+    :root{
+      --bgA:#0b1220;
+      --bgB:#0e1b3a;
+      --text:#0f172a;
+      --muted:#475569;
+      --card:rgba(255,255,255,.94);
+      --line:#e5e7eb;
+      --brand1:#22c55e;
+      --brand2:#38bdf8;
+      --brand3:#6366f1;
+      --danger:#b91c1c;
+      --shadow: 0 24px 70px rgba(2,6,23,.28);
+      --ring: 0 0 0 4px rgba(147,197,253,.35);
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 10% 15%, rgba(99,102,241,.35), transparent 60%),
+        radial-gradient(900px 500px at 85% 15%, rgba(56,189,248,.28), transparent 60%),
+        radial-gradient(1100px 700px at 40% 110%, rgba(34,197,94,.22), transparent 55%),
+        linear-gradient(135deg, var(--bgA), var(--bgB));
+      overflow-x:hidden;
+    }
+
+    .wrap{ max-width: 1040px; margin:0 auto; padding: 22px 16px 110px; }
+
+    /* Top nav */
+    .nav{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      position:sticky; top:0; z-index:10;
+      padding:12px 0;
+      backdrop-filter: blur(10px);
+    }
+    .nav::before{
+      content:""; position:absolute; inset:0; z-index:-1;
+      background: rgba(2,6,23,.38);
+      border-bottom:1px solid rgba(255,255,255,.10);
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px; color:white;
+      font-weight:900; letter-spacing:-0.4px;
+      user-select:none;
+    }
+    .logoMark{
+      width:38px; height:38px; border-radius:12px;
+      background:
+        radial-gradient(14px 14px at 25% 30%, rgba(255,255,255,.85), transparent 60%),
+        linear-gradient(135deg, var(--brand2), var(--brand3));
+      box-shadow: 0 12px 35px rgba(99,102,241,.35);
+    }
+    .navRight{ display:flex; gap:10px; align-items:center; }
+    .pill{
+      font-size:12px; color:rgba(255,255,255,.88);
+      padding:8px 10px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.08);
+      white-space:nowrap;
+    }
+    .navBtn{
+      color:#0b1220;
+      background: linear-gradient(135deg, rgba(56,189,248,1), rgba(99,102,241,1));
+      border:0; border-radius:999px; padding:10px 12px; font-weight:900;
+      cursor:pointer;
+      box-shadow: 0 14px 35px rgba(56,189,248,.25);
+    }
+
+    /* Hero */
+    .hero{
+      margin-top: 18px;
+      display:grid;
+      grid-template-columns: 1.22fr .78fr;
+      gap: 16px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){
+      .hero{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .glow{
+      position:absolute; inset:-120px -120px auto auto;
+      width: 280px; height: 280px; border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, rgba(56,189,248,.45), transparent 60%),
+                  radial-gradient(circle at 70% 70%, rgba(99,102,241,.35), transparent 62%);
+      filter: blur(2px);
+      animation: floaty 6s ease-in-out infinite;
+      pointer-events:none;
+    }
+    @keyframes floaty{
+      0%,100%{ transform: translate(0px,0px); }
+      50%{ transform: translate(-18px, 14px); }
+    }
+
+    .heroTop{
+      padding: 22px 22px 14px;
+      background:
+        radial-gradient(600px 240px at 30% 0%, rgba(56,189,248,.18), transparent 60%),
+        radial-gradient(600px 240px at 80% 0%, rgba(99,102,241,.16), transparent 60%),
+        linear-gradient(180deg, rgba(15,23,42,.06), transparent);
+      border-bottom: 1px solid var(--line);
+      position:relative;
+    }
+    h1{
+      margin:0;
+      font-size: 34px;
+      letter-spacing: -0.9px;
+      line-height: 1.05;
+    }
+    .sub{
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    .trustRow{
+      display:flex; flex-wrap:wrap; gap:8px; margin-top: 14px;
+    }
+    .trust{
+      display:flex; align-items:center; gap:8px;
+      padding:8px 10px; border-radius:999px;
+      border:1px solid #e2e8f0;
+      background:#f8fafc;
+      font-size:12px; color:#0f172a; font-weight:900;
+    }
+    .dot{ width:8px; height:8px; border-radius:50%; background: var(--brand1); }
+
+    /* Right info card */
+    .profileTop{
+      padding: 18px;
+      border-bottom: 1px solid var(--line);
+      display:flex; gap:12px; align-items:center;
+    }
+    .avatar{
+      width:62px; height:62px; border-radius: 18px;
+      background: linear-gradient(135deg, rgba(34,197,94,.18), rgba(56,189,248,.18));
+      border:1px solid rgba(15,23,42,.08);
+      overflow:hidden;
+      display:flex; align-items:center; justify-content:center;
+      box-shadow: 0 12px 32px rgba(56,189,248,.18);
+      animation: iconGlow 4.5s ease-in-out infinite;
+    }
+    .avatar img{ width:100%; height:100%; object-fit:cover; display:block; }
+    @keyframes iconGlow{
+      0%,100%{ box-shadow: 0 12px 32px rgba(56,189,248,.14); transform: translateY(0px); }
+      50%{ box-shadow: 0 18px 48px rgba(99,102,241,.28); transform: translateY(-2px); }
+    }
+    .pName{ font-weight:1000; letter-spacing:-0.4px; }
+    .pMeta{ color:var(--muted); font-size:12px; margin-top:4px; }
+    .profileBody{ padding: 18px; }
+    .miniList{ margin:0; padding-left:16px; }
+    .miniList li{ margin:8px 0; color: var(--muted); font-size:13px; line-height:1.4; }
+
+    /* Section */
+    .section{ margin-top: 16px; }
+    .sectionHd{
+      padding: 16px 18px;
+      border-bottom:1px solid var(--line);
+      display:flex; justify-content:space-between; align-items:center; gap:12px;
+      background: linear-gradient(180deg, rgba(56,189,248,.08), transparent);
+    }
+    .sectionHd h2{
+      margin:0;
+      font-size:16px;
+      letter-spacing:-0.4px;
+      font-weight:1000;
+    }
+    .kpi{
+      font-size:12px; color:#0f172a;
+      background:#f1f5f9; border:1px solid #e2e8f0;
+      padding:7px 10px; border-radius:999px; font-weight:900;
+      white-space:nowrap;
+    }
+    .sectionBody{ padding:18px; }
+
+    /* How cards */
+    .how{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 900px){
+      .how{ grid-template-columns: 1fr; }
+    }
+    .howCard{
+      border:1px solid #e2e8f0;
+      background:#ffffff;
+      border-radius:18px;
+      padding:14px;
+    }
+    .howNum{
+      width:34px; height:34px; border-radius:12px;
+      background: linear-gradient(135deg, rgba(56,189,248,.22), rgba(99,102,241,.18));
+      display:flex; align-items:center; justify-content:center;
+      font-weight:1000;
+    }
+    .howTitle{ margin:10px 0 6px; font-weight:1000; letter-spacing:-0.2px; }
+    .howText{ margin:0; color:var(--muted); font-size:13px; line-height:1.45; }
+
+    /* Wizard header */
+    .wizardTop{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      margin-bottom: 12px;
+    }
+    .steps{
+      display:flex; gap:8px; align-items:center; flex-wrap:wrap;
+    }
+    .stepPill{
+      display:inline-flex; align-items:center; gap:8px;
+      border:1px solid #e2e8f0;
+      background:#ffffff;
+      border-radius:999px;
+      padding:8px 10px;
+      font-size:12px;
+      font-weight:900;
+      color:#0f172a;
+    }
+    .stepPill[aria-current="step"]{
+      border-color:#c7d2fe;
+      box-shadow: 0 10px 28px rgba(99,102,241,.10);
+      background: linear-gradient(180deg, rgba(99,102,241,.08), #ffffff);
+    }
+    .barWrap{
+      width: 220px; height: 10px;
+      border-radius:999px;
+      border:1px solid #e0e7ff;
+      background:#eef2ff;
+      overflow:hidden;
+    }
+    .bar{
+      height:100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brand2), var(--brand3));
+      transition: width .35s ease;
+    }
+
+    /* Form */
+    .grid{ display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+    @media (max-width: 900px){ .grid{ grid-template-columns: 1fr; } }
+
+    label{
+      display:flex; align-items:center; gap:8px;
+      margin-top:10px;
+      font-size:12px;
+      font-weight:1000;
+      color:#334155;
+    }
+    .hintBtn{
+      width:18px; height:18px;
+      border-radius:999px;
+      border:1px solid #e2e8f0;
+      background:#fff;
+      color:#334155;
+      font-weight:1000;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      line-height:1;
+      padding:0;
+    }
+    .hint{
+      margin-top:6px;
+      font-size:12px;
+      color:var(--muted);
+      line-height:1.45;
+      border-left: 3px solid rgba(99,102,241,.25);
+      padding-left:10px;
+      display:none;
+    }
+    .hint.show{ display:block; }
+
+    input, select, textarea{
+      width:100%;
+      margin-top:6px;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid #dbeafe;
+      background:#fff;
+      outline:none;
+      font-size:14px;
+    }
+    textarea{ min-height: 92px; resize: vertical; }
+    input:focus, select:focus, textarea:focus{
+      border-color:#93c5fd;
+      box-shadow: var(--ring);
+    }
+    .row{ display:flex; gap:10px; }
+    .row > div{ flex:1; }
+
+    .consentBox{
+      border:1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 12px;
+      background:#f8fafc;
+      margin-top: 10px;
+    }
+    .chk{
+      display:flex; gap:10px; align-items:flex-start;
+      font-size:13px; color:#0f172a; line-height:1.4;
+      margin:10px 0;
+    }
+    .chk input{ width:auto; margin-top: 2px; }
+    .tiny{ font-size:12px; color: var(--muted); line-height:1.5; }
+
+    .btnRow{
+      display:flex;
+      gap:10px;
+      margin-top: 14px;
+      flex-wrap:wrap;
+    }
+    .btn{
+      border:0;
+      border-radius: 16px;
+      padding: 14px 16px;
+      cursor:pointer;
+      font-weight:1000;
+      letter-spacing:-0.2px;
+      transition: transform .07s ease, filter .15s ease, opacity .15s ease;
+      user-select:none;
+    }
+    .btn:disabled{ opacity:.55; cursor:not-allowed; transform:none; }
+    .btn:hover{ transform: translateY(-1px); }
+    .btn:active{ transform: translateY(0px); }
+
+    .btnPrimary{
+      color:white;
+      background: linear-gradient(135deg, #0f172a, #111827);
+      box-shadow: 0 18px 45px rgba(2,6,23,.20);
+      flex: 1 1 240px;
+      min-width: 220px;
+    }
+    .btnGhost{
+      color:#0f172a;
+      background:#fff;
+      border:1px solid #e2e8f0;
+      flex: 0 1 160px;
+    }
+    .error{ color: var(--danger); font-size:12px; font-weight:1000; margin-top:10px; }
+
+    .hidden{ display:none !important; }
+
+    /* Loading + Match */
+    .center{ text-align:center; padding: 26px 18px; }
+    .spinner{
+      width:56px; height:56px; border-radius:50%;
+      border:6px solid #e5e7eb; border-top-color:#111827;
+      margin: 0 auto 14px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin{ to{ transform: rotate(360deg); } }
+
+    .progressWrap{
+      width:100%; max-width:460px; height:10px;
+      margin: 16px auto 0;
+      border-radius: 999px;
+      border:1px solid #e0e7ff;
+      background: #eef2ff;
+      overflow:hidden;
+    }
+    .progressBar{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, var(--brand2), var(--brand3));
+      transition: width .35s ease;
+    }
+
+    .ctaRow{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top: 14px; }
+    .cta{
+      text-decoration:none;
+      padding: 11px 12px;
+      border-radius: 14px;
+      border:1px solid #e2e8f0;
+      background:#fff;
+      color:#0f172a;
+      font-weight:1000;
+    }
+    .ctaPrimary{
+      border:0;
+      color:#0b1220;
+      background: linear-gradient(135deg, var(--brand2), var(--brand3));
+      box-shadow: 0 18px 45px rgba(56,189,248,.22);
+    }
+
+    /* Sticky mobile CTA */
+    .sticky{
+      position:fixed; left:0; right:0; bottom:0; z-index:999;
+      padding: 10px 12px;
+      background: rgba(2,6,23,.55);
+      border-top:1px solid rgba(255,255,255,.10);
+      backdrop-filter: blur(10px);
+      display:none;
+    }
+    @media (max-width: 900px){ .sticky{ display:block; } }
+    .stickyInner{
+      max-width: 1040px; margin:0 auto;
+      display:flex; gap:10px; align-items:center; justify-content:space-between;
+      color:white;
+    }
+    .stickyText{ font-size:12px; color: rgba(255,255,255,.85); }
+    .stickyBtn{
+      border:0; border-radius: 999px; padding: 10px 12px;
+      font-weight:1000; cursor:pointer;
+      color:#0b1220;
+      background: linear-gradient(135deg, var(--brand2), var(--brand3));
+    }
+
+    /* Accessibility helper */
+    .srOnly{
+      position:absolute !important;
+      width:1px;height:1px;
+      padding:0;margin:-1px;overflow:hidden;
+      clip:rect(0,0,0,0);white-space:nowrap;border:0;
+    }
+
+    /* ===== Match screen micro-animations ===== */
+    .reveal{
+      opacity: 0;
+      transform: translateY(10px) scale(.985);
+      transition: opacity .55s ease, transform .55s cubic-bezier(.2,.8,.2,1);
+    }
+    .reveal.show{
+      opacity: 1;
+      transform: translateY(0px) scale(1);
+    }
+    .typeLine{
+      display:inline-block;
+      border-right: 2px solid rgba(15,23,42,.55);
+      padding-right: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      max-width: 100%;
+      animation: caretBlink .9s steps(1) infinite;
+    }
+    .typeLine.done{
+      border-right-color: transparent;
+      animation: none;
+    }
+    @keyframes caretBlink{ 50%{ border-right-color: transparent; } }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <div class="brand" aria-label="Instant Pre-Qual">
+        <div class="logoMark" aria-hidden="true"></div>
+        <div>
+          Instant Pre-Qual
+          <div style="font-size:12px;color:rgba(255,255,255,.78);font-weight:700;letter-spacing:0;">
+            Buyer-friendly • Fast • Secure
+          </div>
+        </div>
+      </div>
+      <div class="navRight">
+        <div class="pill">No SSN • Self-reported • Instant next steps</div>
+        <button class="navBtn" type="button" onclick="scrollToForm()">Start</button>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="card">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="heroTop">
+          <h1>Get a fast pre-qualification plan in minutes.</h1>
+          <p class="sub">
+            Answer a few quick questions and we’ll route you to a highly responsive loan specialist for review and verification.
+            <strong>No guarantees.</strong> Final eligibility, terms, and approval require lender review, verification, and underwriting.
+          </p>
+          <div class="trustRow">
+            <div class="trust"><span class="dot"></span>Secure submission</div>
+            <div class="trust"><span class="dot"></span>No SSN required</div>
+            <div class="trust"><span class="dot"></span>Takes ~2 minutes</div>
+          </div>
+        </div>
+
+        <div class="sectionBody">
+          <div class="how">
+            <div class="howCard">
+              <div class="howNum">1</div>
+              <div class="howTitle">Quick snapshot</div>
+              <p class="howText">Self-reported basics (credit range, income, timeline).</p>
+            </div>
+            <div class="howCard">
+              <div class="howNum">2</div>
+              <div class="howTitle">Clear next steps</div>
+              <p class="howText">We generate the cleanest path forward based on your answers.</p>
+            </div>
+            <div class="howCard">
+              <div class="howNum">3</div>
+              <div class="howTitle">Go official</div>
+              <p class="howText">Start the secure application when you’re ready to verify.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="profileTop">
+          <div class="avatar" aria-label="AI shield icon">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="shieldGrad" x1="0" y1="0" x2="24" y2="24">
+                  <stop offset="0%" stop-color="#38bdf8"/>
+                  <stop offset="100%" stop-color="#6366f1"/>
+                </linearGradient>
+              </defs>
+              <path d="M12 2L4 5v6c0 5.25 3.5 10.25 8 11 4.5-.75 8-5.75 8-11V5l-8-3z"
+                stroke="url(#shieldGrad)" stroke-width="1.8" fill="rgba(99,102,241,0.08)"/>
+              <circle cx="12" cy="11" r="2.5" fill="url(#shieldGrad)"/>
+              <circle cx="12" cy="11" r="5.5" stroke="url(#shieldGrad)" stroke-width="0.6" opacity="0.5" fill="none"/>
+            </svg>
+          </div>
+          <div>
+            <div class="pName">Smart Routing</div>
+            <div class="pMeta">Fast communication • clean process • clear next steps</div>
+          </div>
+        </div>
+        <div class="profileBody">
+          <ul class="miniList">
+            <li><strong>Less friction:</strong> short, step-by-step questions.</li>
+            <li><strong>More clarity:</strong> “why we ask” toggles reduce anxiety.</li>
+            <li><strong>Mobile-first:</strong> autofill + formatting built in.</li>
+          </ul>
+          <div class="tiny" style="margin-top:12px;">
+            Informational intake only. Not a commitment to lend.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM SECTION -->
+    <div class="card section" id="formSection">
+      <div class="sectionHd">
+        <h2>Start your pre-qualification</h2>
+        <div class="kpi">~2 minutes</div>
+      </div>
+
+      <div class="sectionBody" id="wizardWrap">
+        <div class="wizardTop">
+          <div class="steps" aria-label="Progress">
+            <span class="stepPill" id="pill1" aria-current="step">1 • Basics</span>
+            <span class="stepPill" id="pill2">2 • Numbers</span>
+            <span class="stepPill" id="pill3">3 • Contact</span>
+          </div>
+          <div class="barWrap" aria-hidden="true"><div class="bar" id="wizBar"></div></div>
+        </div>
+
+        <div class="tiny" style="margin-top:-4px;">
+          No SSN. Self-reported. You’ll see next steps after submission.
+        </div>
+
+        <div id="error" class="error" role="alert" aria-live="polite"></div>
+
+        <!-- STEP 1 -->
+        <div id="step1">
+          <div class="grid" style="margin-top:10px;">
+            <div>
+              <label>Buying or refinancing?</label>
+              <select id="goal_type">
+                <option>Purchase</option>
+                <option>Refinance</option>
+              </select>
+
+              <label>
+                Target city / area
+                <button class="hintBtn" type="button" aria-label="Why we ask" onclick="toggleHint('hint_area')">?</button>
+              </label>
+              <input id="area" placeholder="Orlando, FL" autocomplete="address-level2"/>
+              <div id="hint_area" class="hint">Helps estimate taxes/insurance ranges and local program options.</div>
+
+              <label>Timeline</label>
+              <select id="timeline">
+                <option>ASAP</option>
+                <option>0–30 days</option>
+                <option>30–60 days</option>
+                <option>60–90 days</option>
+                <option>3–6 months</option>
+                <option>6+ months</option>
+              </select>
+            </div>
+
+            <div>
+              <label>
+                Credit range (estimate)
+                <button class="hintBtn" type="button" aria-label="Why we ask" onclick="toggleHint('hint_credit')">?</button>
+              </label>
+              <select id="credit_range">
+                <option value="">Select one…</option>
+                <option>760+</option>
+                <option>720–759</option>
+                <option>680–719</option>
+                <option>640–679</option>
+                <option>620–639</option>
+                <option>Below 620</option>
+              </select>
+              <div id="hint_credit" class="hint">A range is enough to estimate programs and pricing—no hard pull here.</div>
+
+              <label>
+                Down payment (estimate)
+                <button class="hintBtn" type="button" aria-label="Why we ask" onclick="toggleHint('hint_down')">?</button>
+              </label>
+              <select id="down_kind">
+                <option value="">Select one…</option>
+                <option>0% (VA/USDA eligible)</option>
+                <option>3%–5%</option>
+                <option>5%–10%</option>
+                <option>10%–20%</option>
+                <option>20%+</option>
+                <option>Not sure</option>
+              </select>
+              <div id="hint_down" class="hint">Helps estimate monthly payment and determine program paths (DPA, conventional, etc.).</div>
+
+              <label>Any special goals? (optional)</label>
+              <select id="special_goal">
+                <option>None</option>
+                <option>Down Payment Assistance</option>
+                <option>New Construction</option>
+                <option>Self-Employed</option>
+                <option>Second Home</option>
+                <option>Investment Property</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btnRow">
+            <button class="btn btnPrimary" type="button" onclick="nextStep()">Continue</button>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div id="step2" class="hidden">
+          <div class="grid" style="margin-top:10px;">
+            <div>
+              <label>
+                Estimated purchase price
+                <button class="hintBtn" type="button" aria-label="Why we ask" onclick="toggleHint('hint_price')">?</button>
+              </label>
+              <input id="purchase_price" placeholder="$350,000" inputmode="numeric" autocomplete="off"/>
+              <div id="hint_price" class="hint">Used to estimate monthly payment ranges and required funds.</div>
+
+              <label>
+                Annual household income
+                <button class="hintBtn" type="button" aria-label="Why we ask" onclick="toggleHint('hint_income')">?</button>
+              </label>
+              <input id="income" placeholder="$120,000" inputmode="numeric" autocomplete="off"/>
+              <div id="hint_income" class="hint">Self-reported is fine—helps estimate program paths and comfort range.</div>
+
+              <label>Monthly rent / current mortgage</label>
+              <input id="housing_payment" placeholder="$2,200" inputmode="numeric" autocomplete="off"/>
+
+              <label>Employment type</label>
+              <select id="employment">
+                <option value="">Select one…</option>
+                <option>W-2</option>
+                <option>Self-employed</option>
+                <option>Both</option>
+                <option>Retired / Fixed income</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div>
+              <label>Current situation</label>
+              <select id="scenario">
+                <option value="">Select one…</option>
+                <option>First-time homebuyer</option>
+                <option>Own a home now</option>
+                <option>Renting now</option>
+                <option>Relocating</option>
+              </select>
+
+              <label>Notes (optional)</label>
+              <textarea id="notes" placeholder="Example: co-borrower, recent job change, DPA interest, VA/USDA, etc."></textarea>
+
+              <!-- Honeypot for basic spam blocking -->
+              <div class="srOnly" aria-hidden="true">
+                <label>Leave this empty</label>
+                <input id="company" autocomplete="off" tabindex="-1"/>
+              </div>
+
+              <div class="tiny" style="margin-top:10px;">
+                Tip: Keeping this quick helps you get options faster.
+              </div>
+            </div>
+          </div>
+
+          <div class="btnRow">
+            <button class="btn btnGhost" type="button" onclick="prevStep()">Back</button>
+            <button class="btn btnPrimary" type="button" onclick="nextStep()">Continue</button>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div id="step3" class="hidden">
+          <div class="grid" style="margin-top:10px;">
+            <div>
+              <label>Full name</label>
+              <input id="full_name" placeholder="Your name" autocomplete="name"/>
+
+              <label>Email</label>
+              <input id="email" placeholder="you@email.com" inputmode="email" autocomplete="email"/>
+
+              <label>Phone</label>
+              <input id="phone" placeholder="(###) ###-####" inputmode="tel" autocomplete="tel"/>
+
+              <label>Preferred contact</label>
+              <select id="preferred_contact">
+                <option>Text</option>
+                <option>Call</option>
+                <option>Email</option>
+              </select>
+            </div>
+
+            <div>
+              <label>Consent</label>
+              <div class="consentBox">
+                <div class="chk">
+                  <input id="contact_consent" type="checkbox"/>
+                  <div>I consent to be contacted about my mortgage inquiry via call/text/email.</div>
+                </div>
+
+                <div class="chk">
+                  <input id="disclaimer_ack" type="checkbox"/>
+                  <div>I understand this is self-reported and any pre-approval requires review, verification, and underwriting.</div>
+                </div>
+
+                <div class="tiny">
+                  Msg/data rates may apply. Consent is not a condition of purchase. Not a commitment to lend.
+                </div>
+              </div>
+
+              <button id="submitBtn" class="btn btnPrimary" type="button" onclick="submitForm()">Submit & Get Matched</button>
+
+              <div class="tiny" style="margin-top:10px;">
+                After submit, you’ll get a secure link to start the official application.
+              </div>
+            </div>
+          </div>
+
+          <div class="btnRow">
+            <button class="btn btnGhost" type="button" onclick="prevStep()">Back</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOADING -->
+      <div id="loadingStep" class="hidden">
+        <div class="center">
+          <div class="spinner" aria-hidden="true"></div>
+          <div style="font-weight:1000;font-size:18px;">Processing your info…</div>
+          <div id="loadingText" class="sub" style="margin-top:8px;">Submitting securely…</div>
+          <div class="progressWrap"><div id="progressBar" class="progressBar"></div></div>
+          <div class="tiny" style="margin-top:12px;">Typical time: under 10 seconds.</div>
+        </div>
+      </div>
+
+      <!-- MATCH (ONLY place your info appears) -->
+      <div id="matchStep" class="hidden">
+        <div class="center">
+          <div class="trust reveal" style="display:inline-flex;"><span class="dot"></span>Match Found</div>
+
+          <!-- Headshot -->
+          <div class="reveal" style="margin-top:18px;">
+            <img id="matchHeadshot"
+                 alt="Loan specialist"
+                 style="width:120px;height:120px;border-radius:20px;object-fit:cover;box-shadow:0 20px 50px rgba(0,0,0,.25);border:1px solid rgba(15,23,42,.10);"/>
+          </div>
+
+          <div class="reveal" style="margin-top:14px;">
+            <div style="font-size:14px;color:#64748b;font-weight:800;">
+              <span id="matchType" class="typeLine" data-text="Based on your answers, here’s your next best step:"></span>
+            </div>
+          </div>
+
+          <div class="reveal" style="font-size:30px;font-weight:1100;letter-spacing:-0.7px;margin-top:12px;">
+            McGwire Holbrook
+          </div>
+          <div class="reveal sub">Waterstone Mortgage • NMLS #2656246</div>
+
+          <div class="reveal sub" style="max-width:660px;margin: 10px auto 0;">
+            Next step: start the secure application to verify details and move toward a pre-approval letter.
+          </div>
+
+          <div class="ctaRow reveal">
+            <a class="cta" id="callBtn">Call</a>
+            <a class="cta" id="textBtn">Text</a>
+            <a class="cta" id="emailBtn">Email</a>
+          </div>
+
+          <div class="ctaRow reveal">
+            <a id="applyBtn" class="cta ctaPrimary" target="_blank" rel="noopener">Continue to Secure Application →</a>
+            <a class="cta" href="#" onclick="restart();return false;">Submit another</a>
+          </div>
+
+          <div class="tiny reveal" style="margin-top:14px;">
+            Reminder: Informational intake only. Final eligibility/terms require review, verification, and underwriting.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Sticky mobile bar -->
+  <div class="sticky">
+    <div class="stickyInner">
+      <div>
+        <div style="font-weight:1000;">Start in ~2 minutes</div>
+        <div class="stickyText">Instant pre-qual → next steps after matching</div>
+      </div>
+      <button class="stickyBtn" type="button" onclick="scrollToForm()">Start</button>
+    </div>
+  </div>
+
+<script>
+  // =========================
+  // CONFIG — EDIT THESE ONLY
+  // =========================
+
+  // Apps Script URL must end with /exec
+  const LEAD_ENDPOINT = "https://script.google.com/macros/s/AKfycbzow4Bbqod0cEd9h4p-tcglS72WhH52nApIASQAp5DiO7VKPl0CEDu_D1sBbndZMk96vQ/exec";
+
+  // Your official application link (opens after matching)
+  const WATERSTONE_APPLICATION_URL = "https://www.waterstonemortgage.com/originators/mcgwire-holbrook/apply";
+
+  // Your direct contact (used on Match screen buttons)
+  const YOUR_PHONE_E164 = "+13212954345";
+  const YOUR_EMAIL = "Mholbrook@waterstonemortgage.com";
+
+  // Headshot shown ONLY on match screen
+  const MATCH_HEADSHOT_URL = "https://lh3.googleusercontent.com/d/1O06vnsyXJjfnglHhe-qur2X9PEGbslrZ";
+
+  // =========================
+  // UX helpers
+  // =========================
+  const loadingLines = [
+    "Submitting securely…",
+    "Reviewing your snapshot…",
+    "Preparing your next steps…",
+    "Finalizing your match…"
+  ];
+
+  const STORAGE_KEY = "prequal_draft_final";
+
+  function el(id){ return document.getElementById(id); }
+  function setError(msg){ el("error").textContent = msg || ""; }
+  function toggleHint(id){ el(id).classList.toggle("show"); }
+  window.toggleHint = toggleHint;
+
+  // Match buttons (set once)
+  el("applyBtn").href = WATERSTONE_APPLICATION_URL;
+  el("callBtn").href  = "tel:" + YOUR_PHONE_E164;
+  el("textBtn").href  = "sms:" + YOUR_PHONE_E164;
+  el("emailBtn").href = "mailto:" + encodeURIComponent(YOUR_EMAIL) + "?subject=" + encodeURIComponent("Mortgage Pre-Approval Request");
+
+  // Headshot (only used on match screen)
+  (function setMatchHeadshot(){
+    const img = el("matchHeadshot");
+    img.src = MATCH_HEADSHOT_URL;
+  })();
+
+  // =========================
+  // Wizard state
+  // =========================
+  let step = 1;
+
+  function setStep(n){
+    step = n;
+    ["step1","step2","step3"].forEach((sid, idx) => {
+      el(sid).classList.toggle("hidden", (idx+1) !== step);
+    });
+
+    // pills
+    const pills = [el("pill1"), el("pill2"), el("pill3")];
+    pills.forEach((p,i) => {
+      if(i+1 === step){
+        p.setAttribute("aria-current","step");
+      } else {
+        p.removeAttribute("aria-current");
+      }
+    });
+
+    // bar
+    el("wizBar").style.width = (step === 1 ? 33 : step === 2 ? 66 : 100) + "%";
+    setError("");
+    saveDraft();
+  }
+
+  function nextStep(){
+    const err = validateStep(step);
+    if(err){
+      setError(err);
+      el("error").scrollIntoView({ behavior:"smooth", block:"center" });
+      return;
+    }
+    setStep(Math.min(3, step + 1));
+    scrollToForm();
+  }
+  function prevStep(){
+    setStep(Math.max(1, step - 1));
+    scrollToForm();
+  }
+  window.nextStep = nextStep;
+  window.prevStep = prevStep;
+
+  // =========================
+  // Formatting
+  // =========================
+  function digitsOnly(s){ return (s || "").replace(/\D+/g,""); }
+
+  function formatPhone(value){
+    const d = digitsOnly(value).slice(0,10);
+    const a = d.slice(0,3), b = d.slice(3,6), c = d.slice(6,10);
+    if(d.length <= 3) return a ? `(${a}` : "";
+    if(d.length <= 6) return `(${a}) ${b}`.trim();
+    return `(${a}) ${b}-${c}`;
+  }
+
+  function parseMoney(value){
+    const d = digitsOnly(value);
+    return d ? Number(d) : null;
+  }
+
+  function formatMoney(value){
+    const n = parseMoney(value);
+    if(n === null) return "";
+    return n.toLocaleString(undefined, { style:"currency", currency:"USD", maximumFractionDigits:0 });
+  }
+
+  function bindFormatting(){
+    const moneyIds = ["purchase_price","income","housing_payment"];
+    moneyIds.forEach(id => {
+      const input = el(id);
+      input.addEventListener("blur", () => { input.value = input.value ? formatMoney(input.value) : ""; saveDraft(); });
+      input.addEventListener("input", () => { saveDraft(); });
+    });
+
+    const phone = el("phone");
+    phone.addEventListener("input", () => { phone.value = formatPhone(phone.value); saveDraft(); });
+
+    ["goal_type","area","timeline","credit_range","down_kind","special_goal","employment","scenario","notes","full_name","email","preferred_contact","contact_consent","disclaimer_ack","company"].forEach(id => {
+      const node = el(id);
+      if(!node) return;
+      node.addEventListener("input", saveDraft);
+      node.addEventListener("change", saveDraft);
+    });
+  }
+  bindFormatting();
+
+  // =========================
+  // Draft save/restore
+  // =========================
+  function getDraft(){
+    try{ return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }catch(e){ return {}; }
+  }
+  function saveDraft(){
+    const draft = payload(false);
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(draft)); }catch(e){}
+  }
+  function restoreDraft(){
+    const d = getDraft();
+    if(!d || !Object.keys(d).length) return;
+
+    if(d.basics){
+      if(d.basics.goal_type) el("goal_type").value = d.basics.goal_type;
+      if(d.basics.area) el("area").value = d.basics.area;
+      if(d.basics.timeline) el("timeline").value = d.basics.timeline;
+      if(d.basics.credit_range) el("credit_range").value = d.basics.credit_range;
+      if(d.basics.down_kind) el("down_kind").value = d.basics.down_kind;
+      if(d.basics.special_goal) el("special_goal").value = d.basics.special_goal;
+    }
+    if(d.numbers){
+      if(d.numbers.purchase_price) el("purchase_price").value = formatMoney(String(d.numbers.purchase_price));
+      if(d.numbers.income) el("income").value = formatMoney(String(d.numbers.income));
+      if(d.numbers.housing_payment) el("housing_payment").value = formatMoney(String(d.numbers.housing_payment));
+      if(d.numbers.employment) el("employment").value = d.numbers.employment;
+      if(d.numbers.scenario) el("scenario").value = d.numbers.scenario;
+      if(d.numbers.notes) el("notes").value = d.numbers.notes;
+      if(d.numbers.company) el("company").value = d.numbers.company;
+    }
+    if(d.contact){
+      if(d.contact.full_name) el("full_name").value = d.contact.full_name;
+      if(d.contact.email) el("email").value = d.contact.email;
+      if(d.contact.phone) el("phone").value = formatPhone(d.contact.phone);
+      if(d.contact.preferred_contact) el("preferred_contact").value = d.contact.preferred_contact;
+    }
+    if(d.consents){
+      el("contact_consent").checked = d.consents.contact_consent === "Yes";
+      el("disclaimer_ack").checked = d.consents.disclaimer_ack === "Yes";
+    }
+  }
+  restoreDraft();
+
+  // =========================
+  // Validation
+  // =========================
+  function isEmail(s){
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((s||"").trim());
+  }
+
+  function validateStep(n){
+    // honeypot
+    if(el("company").value && el("company").value.trim().length > 0){
+      return "Submission failed. Please try again.";
+    }
+
+    if(n === 1){
+      if(!el("area").value.trim()) return "Please enter your target city/area.";
+      if(!el("credit_range").value) return "Please select a credit range.";
+      if(!el("down_kind").value) return "Please select a down payment estimate.";
+      return null;
+    }
+    if(n === 2){
+      const pp = parseMoney(el("purchase_price").value);
+      const inc = parseMoney(el("income").value);
+      if(pp === null || pp < 50000) return "Please enter a reasonable purchase price.";
+      if(inc === null || inc < 10000) return "Please enter a reasonable household income.";
+      if(!el("employment").value) return "Please select an employment type.";
+      if(!el("scenario").value) return "Please select your current situation.";
+      return null;
+    }
+    if(n === 3){
+      if(!el("full_name").value.trim()) return "Please enter your full name.";
+      if(!isEmail(el("email").value)) return "Please enter a valid email address.";
+      const phoneDigits = digitsOnly(el("phone").value);
+      if(phoneDigits.length !== 10) return "Please enter a valid 10-digit phone number.";
+      if(!el("contact_consent").checked) return "Please check the contact consent box.";
+      if(!el("disclaimer_ack").checked) return "Please acknowledge review + verification is required.";
+      if(!LEAD_ENDPOINT || !LEAD_ENDPOINT.includes("/exec")) return "Missing lead endpoint URL (Apps Script /exec).";
+      return null;
+    }
+    return null;
+  }
+
+  // =========================
+  // Payload
+  // =========================
+  function payload(withMeta=true){
+    const phoneDigits = digitsOnly(el("phone").value);
+
+    const p = {
+      basics: {
+        goal_type: el("goal_type").value,
+        area: el("area").value.trim(),
+        timeline: el("timeline").value,
+        credit_range: el("credit_range").value,
+        down_kind: el("down_kind").value,
+        special_goal: el("special_goal").value
+      },
+      numbers: {
+        purchase_price: parseMoney(el("purchase_price").value),
+        income: parseMoney(el("income").value),
+        housing_payment: parseMoney(el("housing_payment").value),
+        employment: el("employment").value,
+        scenario: el("scenario").value,
+        notes: (el("notes").value || "").trim(),
+        company: (el("company").value || "").trim()
+      },
+      contact: {
+        full_name: (el("full_name").value || "").trim(),
+        email: (el("email").value || "").trim(),
+        phone: phoneDigits,
+        preferred_contact: el("preferred_contact").value
+      },
+      consents: {
+        contact_consent: el("contact_consent").checked ? "Yes" : "No",
+        disclaimer_ack: el("disclaimer_ack").checked ? "Yes" : "No"
+      }
+    };
+
+    if(withMeta){
+      p.meta = {
+        user_agent: navigator.userAgent,
+        submitted_at: new Date().toISOString(),
+        page: location.href
+      };
+    }
+    return p;
+  }
+
+  // =========================
+  // Submit with timeout
+  // =========================
+  async function fetchWithTimeout(url, options, timeoutMs=12000){
+    const controller = new AbortController();
+    const t = setTimeout(() => controller.abort(), timeoutMs);
+    try{
+      const res = await fetch(url, { ...options, signal: controller.signal });
+      return res;
+    } finally {
+      clearTimeout(t);
+    }
+  }
+
+  function runMatchAnimations(){
+    // reveal stagger
+    const matchWrap = document.getElementById("matchStep");
+    const revealItems = matchWrap.querySelectorAll(".reveal");
+    revealItems.forEach((item, index) => {
+      setTimeout(() => item.classList.add("show"), 180 + (index * 160));
+    });
+
+    // typewriter
+    const typeEl = document.getElementById("matchType");
+    if(typeEl){
+      const text = typeEl.getAttribute("data-text") || "";
+      typeEl.textContent = "";
+      let i = 0;
+      const interval = setInterval(() => {
+        typeEl.textContent = text.slice(0, i);
+        i++;
+        if(i > text.length){
+          clearInterval(interval);
+          typeEl.classList.add("done");
+        }
+      }, 16);
+    }
+  }
+
+  async function submitForm(){
+    setError("");
+    const err = validateStep(3);
+    if(err){ setError(err); return; }
+
+    const submitBtn = el("submitBtn");
+    submitBtn.disabled = true;
+
+    // show loading
+    el("wizardWrap").classList.add("hidden");
+    el("loadingStep").classList.remove("hidden");
+
+    const bar = el("progressBar");
+    const txt = el("loadingText");
+    let i = 0, pct = 10;
+    bar.style.width = pct + "%";
+
+    const timer = setInterval(() => {
+      txt.textContent = loadingLines[i % loadingLines.length];
+      i++;
+      pct = Math.min(92, pct + 18);
+      bar.style.width = pct + "%";
+    }, 1050);
+
+    const body = JSON.stringify(payload(true));
+
+    try{
+      const res = await fetchWithTimeout(LEAD_ENDPOINT, {
+        method:"POST",
+        headers:{ "Content-Type":"text/plain;charset=utf-8" },
+        body
+      }, 15000);
+
+      const text = await res.text();
+      let data = null;
+      try{ data = JSON.parse(text); }catch(e){ data = null; }
+
+      clearInterval(timer);
+
+      const ok =
+        (data && data.ok === true) ||
+        (res.ok && text && text.toLowerCase().includes('"ok":true'));
+
+      if(!ok){
+        el("loadingStep").classList.add("hidden");
+        el("wizardWrap").classList.remove("hidden");
+        submitBtn.disabled = false;
+        setError("Submission failed. Please try again.");
+        return;
+      }
+
+      bar.style.width = "100%";
+      await new Promise(r => setTimeout(r, 900));
+
+      try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+
+      el("loadingStep").classList.add("hidden");
+      el("matchStep").classList.remove("hidden");
+
+      // animations
+      try{ runMatchAnimations(); }catch(e){ console.log("Animation error:", e); }
+
+    }catch(e){
+      clearInterval(timer);
+      el("loadingStep").classList.add("hidden");
+      el("wizardWrap").classList.remove("hidden");
+      submitBtn.disabled = false;
+      setError("Network error. Please try again.");
+    }
+  }
+
+  // =========================
+  // Restart + scroll
+  // =========================
+  function restart(){
+    el("goal_type").value = "Purchase";
+    el("area").value = "";
+    el("timeline").value = "ASAP";
+    el("credit_range").value = "";
+    el("down_kind").value = "";
+    el("special_goal").value = "None";
+
+    el("purchase_price").value = "";
+    el("income").value = "";
+    el("housing_payment").value = "";
+    el("employment").value = "";
+    el("scenario").value = "";
+    el("notes").value = "";
+    el("company").value = "";
+
+    el("full_name").value = "";
+    el("email").value = "";
+    el("phone").value = "";
+    el("preferred_contact").value = "Text";
+    el("contact_consent").checked = false;
+    el("disclaimer_ack").checked = false;
+
+    setError("");
+    el("matchStep").classList.add("hidden");
+    el("wizardWrap").classList.remove("hidden");
+    el("submitBtn").disabled = false;
+
+    try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+
+    setStep(1);
+    scrollToForm();
+  }
+
+  function scrollToForm(){
+    document.getElementById("formSection").scrollIntoView({ behavior:"smooth", block:"start" });
+  }
+
+  // init
+  setStep(1);
+
+  // expose for buttons
+  window.submitForm = submitForm;
+  window.restart = restart;
+  window.scrollToForm = scrollToForm;
+</script>
+</body>
+</html>
